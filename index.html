@@ -282,11 +282,9 @@ section{position:relative}
 .author .txt{display:flex;flex-direction:column;gap:20px}
 .author h2{font-size:clamp(44px,7vw,62px);line-height:1;color:var(--ink)}
 .author .r1{margin:0;font-size:18px;color:#E6DAC2}
-.author .r2{margin:0;font-size:17px;color:var(--ink-2)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;margin-top:6px}
-.stat{border-top:2px solid var(--gold);padding-top:14px}
-.stat .v{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6vw,50px);color:var(--gold-2);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stat .l{font-size:15px;color:var(--ink-2);margin-top:6px}
+.regs{list-style:none;margin:6px 0 0;padding:0}
+.regs li{position:relative;border-top:1px solid var(--gold);padding:13px 0 13px 28px;font-size:18px;color:#E6DAC2}
+.regs li::before{content:"";position:absolute;left:4px;top:22px;width:9px;height:9px;background:var(--gold-2);transform:rotate(45deg)}
 
 /* reviews */
 .revs{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
@@ -642,14 +640,14 @@ if(/dengi\.vadimpalii/.test(h)&&!/dengi/.test(location.hostname))g("to_dengi");}
     <div class="txt">
       <div class="eyebrow rv">Автор методологии</div>
       <h2 class="rv">Вадим Палий</h2>
-      <p class="r1 rv">Серийный предприниматель, инвестор, спикер, бизнес-ментор и тренер по коммуникациям. Автор книги и игры «Карты влияния».</p>
-      <p class="r2 rv">Основатель сети массажных салонов DAR DARY (43 точки) и бренда природных отелей «Счастье». Всё, что вошло в карты, проверено в реальных переговорах с инвесторами, партнёрами и клиентами.</p>
-      <div class="stats" id="stats">
-        <div class="stat rv" style="--d:0"><div class="v" data-count="43">43</div><div class="l">проданные франшизы с чеком от 5 000 $</div></div>
-        <div class="stat rv" style="--d:1"><div class="v" data-count="12" data-suf=" млн $">12 млн $</div><div class="l">инвестиций привлечено в туристические проекты</div></div>
-        <div class="stat rv" style="--d:2"><div class="v" data-count="8">8</div><div class="l">построенных отделов продаж</div></div>
-        <div class="stat rv" style="--d:3"><div class="v" data-count="350">350</div><div class="l">предпринимателей и экспертов прошли его программы</div></div>
-      </div>
+      <p class="r1 rv">Я предприниматель, инвестор, ментор. Автор книги и игры «Карты влияния».</p>
+      <ul class="regs">
+        <li class="rv" style="--d:0">Развил франчайзинговую сеть — 43&nbsp;салона массажа и&nbsp;SPA</li>
+        <li class="rv" style="--d:1">Создал инвесткомпанию и&nbsp;привлек 12&nbsp;млн&nbsp;$ инвестиций в&nbsp;отельные проекты</li>
+        <li class="rv" style="--d:2">Построил природный бутик-отель и&nbsp;банный комплекс “Счастье в&nbsp;Горах” в&nbsp;Сочи</li>
+        <li class="rv" style="--d:3">Создал 8&nbsp;отделов продаж для&nbsp;себя и&nbsp;клиентов</li>
+        <li class="rv" style="--d:4">Обучаю речевому влиянию на&nbsp;своих программах и&nbsp;игровых тренингах</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -882,17 +880,6 @@ var CONFIG = {
 
   /* карты колод: переворот по тапу */
   document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('on')})});
-
-  /* счётчики автора */
-  var stats=document.getElementById('stats');
-  if(stats&&'IntersectionObserver' in window&&!RM){
-    var vs=stats.querySelectorAll('[data-count]');
-    vs.forEach(function(v){v.dataset.fin=v.textContent;v.textContent='0'+(v.dataset.suf||'')});
-    var so=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;so.disconnect();
-      vs.forEach(function(v){var to=+v.dataset.count,suf=v.dataset.suf||'',st=performance.now(),D=1600;
-        (function step(t){var k=Math.min(1,(t-st)/D),e=1-Math.pow(1-k,3);v.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(step)})(st)})},{threshold:.4});
-    so.observe(stats);
-  }
 
   /* чат EVDOKIA */
   var chat=document.getElementById('chat');
